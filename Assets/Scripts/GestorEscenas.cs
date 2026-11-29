@@ -43,5 +43,6 @@ public class GestorEscenas : MonoBehaviour
     public void Exit()
     {
         Application.Quit();
+        UnityEditor.EditorApplication.isPlaying = false; // Solo en Unity Editor
     }
 }
