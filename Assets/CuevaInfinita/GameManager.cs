@@ -1,20 +1,19 @@
 using System;
-using System.Collections;
 using TMPro;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
-    public bool IsGameplayActive { get; private set; }
-    public event Action OnMinigameStarted;
-    public event Action OnPlayerDefeated;
+    public GameState CurrentGameState { get; private set; }
 
-    [Header("UI Cuenta Atrás")]
-    [SerializeField] private GameObject countdownPanel;
-    [SerializeField] private TMP_Text countdownText;
-    [SerializeField] private float stepDuration = 1f;
-    [SerializeField] private float goDisplayDuration = 0.5f;
+    //Eventos
+    public event Action OnMinigameStarted; //Se dispara al subirse el jugador en la vagoneta
+    public event Action OnPlayerDefeated; //Se dispara si el jugador se choca contra un obstáculo
+    public event Action OnPlayerPowerUp; //Se dispara si el jugador recolecta un plátano
+
+
+    private PlayerCollisionDetection currentPlayer;
 
     private void Awake()
     {
@@ -28,32 +27,25 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        IsGameplayActive = false;
-        StartCoroutine(CountdownRoutine());
+        CurrentGameState = GameState.Intermission;
     }
 
-    private IEnumerator CountdownRoutine()
+    #region Player Registration
+    public void RegisterPlayer(PlayerCollisionDetection player)
     {
-        if (countdownPanel != null)
-            countdownPanel.SetActive(true);
-
-        for (int i = 3; i >= 1; i--)
-        {
-            if (countdownText != null)
-                countdownText.text = i.ToString();
-            
-            yield return new WaitForSeconds(stepDuration);
-        }
-
-        if (countdownText != null)
-            countdownText.text = "GO!";
-
-        yield return new WaitForSeconds(goDisplayDuration);
-
-        if (countdownPanel != null)
-            countdownPanel.SetActive(false);
-
-        IsGameplayActive = true;
-        OnMinigameStarted?.Invoke();
+        //Registrar al jugador para poder escuchar sus eventos
     }
+
+    public void UnregisterPlayer(PlayerCollisionDetection player)
+    {
+        //Desregistrar al jugador para dejar de escuchar a sus eventos y así ahorrar memoria
+    }
+    #endregion
+}
+
+public enum GameState
+{
+    Intermission, //Menu principal, todo quieto
+    Preparacion, //El jugador ha roto la piedra, pero no se ha subido a la vagoneta
+    Juego //El jugador se ha subido a la vagoneta y empieza moverse
 }
