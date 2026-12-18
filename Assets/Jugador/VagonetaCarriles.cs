@@ -71,7 +71,11 @@ namespace MineEscape
         public event Action<int> OnCarrilCambiado;
 
         public int CarrilActual { get; private set; }
+        /// <summary>Valor suavizado entre 0 (Izquierdo), 1 (Central) y 2 (Derecho) durante la transición.</summary>
+        public float CarrilInterpolado { get; private set; }
         public bool EstaCambiando => _enTransicion;
+        /// <summary>Si es true (activado por MovimientoVagonetaVR en raíles curvos), este script no mueve transform.position directamente.</summary>
+        public bool PosicionControladaExternamente { get; set; }
 
         private static readonly string[] NombresLocomocionDefecto =
         {
@@ -85,6 +89,7 @@ namespace MineEscape
         private float _offsetLateralActual;
         private float _offsetInicioTransicion;
         private float _offsetObjetivoTransicion;
+        private float _carrilInicioTransicion;
         private float _tiempoTransicion;
         private float _ultimoCambioTime = -999f;
         private int _direccionVisual;
@@ -96,6 +101,7 @@ namespace MineEscape
         private void Awake()
         {
             CarrilActual = Mathf.Clamp(carrilInicial, CarrilIzquierdo, CarrilDerecho);
+            CarrilInterpolado = CarrilActual;
 
             if (modeloVisualVagoneta != null)
             {
@@ -183,6 +189,7 @@ namespace MineEscape
             CarrilActual = nuevoCarril;
             _ultimoCambioTime = Time.time;
 
+            _carrilInicioTransicion = CarrilInterpolado;
             _offsetInicioTransicion = _offsetLateralActual;
             _offsetObjetivoTransicion = ObtenerOffsetLateralDeCarril(CarrilActual);
             _tiempoTransicion = 0f;
@@ -204,6 +211,7 @@ namespace MineEscape
             _enTransicion = false;
             _ultimoCambioTime = -999f;
             CarrilActual = CarrilCentral;
+            CarrilInterpolado = CarrilCentral;
             AplicarOffsetLateral(ObtenerOffsetLateralDeCarril(CarrilActual));
 
             if (modeloVisualVagoneta != null)
@@ -233,6 +241,7 @@ namespace MineEscape
             float tLineal = Mathf.Clamp01(_tiempoTransicion / duracionCambio);
             float tCurva = curvaTransicion != null ? curvaTransicion.Evaluate(tLineal) : Mathf.SmoothStep(0f, 1f, tLineal);
 
+            CarrilInterpolado = Mathf.LerpUnclamped(_carrilInicioTransicion, CarrilActual, tCurva);
             float nuevoOffset = Mathf.LerpUnclamped(_offsetInicioTransicion, _offsetObjetivoTransicion, tCurva);
             AplicarOffsetLateral(nuevoOffset);
 
@@ -247,6 +256,7 @@ namespace MineEscape
             if (tLineal >= 1f)
             {
                 _enTransicion = false;
+                CarrilInterpolado = CarrilActual;
                 AplicarOffsetLateral(_offsetObjetivoTransicion);
 
                 if (modeloVisualVagoneta != null)
@@ -276,7 +286,7 @@ namespace MineEscape
         private void AplicarOffsetLateral(float nuevoOffset)
         {
             float deltaLateral = nuevoOffset - _offsetLateralActual;
-            if (Mathf.Abs(deltaLateral) > 0.00001f)
+            if (!PosicionControladaExternamente && Mathf.Abs(deltaLateral) > 0.00001f)
             {
                 // Desplaza perpendicularmente a la dirección de la vagoneta para no interferir con el avance frontal.
                 transform.position += transform.right * deltaLateral;
