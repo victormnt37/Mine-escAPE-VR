@@ -47,8 +47,8 @@ namespace MineEscape
         [Tooltip("Si está activo, solo permite cambiar de carril cuando GameManager está en GameState.Juego.")]
         [SerializeField] private bool soloEnEstadoJuego = true;
 
-        [Header("Locomoción XR automática (pico vs vagoneta)")]
-        [Tooltip("Desactiva automáticamente Move/Turn/Teleportation/Climb/Grab Move al entrar en GameState.Juego y los mantiene activos en Intermission/Preparacion para picar.")]
+        [Header("Locomoción XR automática")]
+        [Tooltip("Desactiva automáticamente Move/Turn/Teleportation/Climb/Grab Move durante la carrera (en Gameplay, al entrar desde MenuPrincipal, los apaga al instante si no hay GameManager o al entrar en GameState.Juego).")]
         [SerializeField] private bool desactivarLocomocionEnJuego = true;
 
         [Tooltip("Opcional: arrastra aquí los objetos de locomoción del XR Origin. Si se deja vacío, se buscan automáticamente entre los hijos.")]
@@ -82,9 +82,9 @@ namespace MineEscape
             "Grab Move"
         };
 
-        private float _xCentroBase;
-        private float _xInicioTransicion;
-        private float _xObjetivoTransicion;
+        private float _offsetLateralActual;
+        private float _offsetInicioTransicion;
+        private float _offsetObjetivoTransicion;
         private float _tiempoTransicion;
         private float _ultimoCambioTime = -999f;
         private int _direccionVisual;
@@ -95,7 +95,6 @@ namespace MineEscape
 
         private void Awake()
         {
-            _xCentroBase = transform.localPosition.x;
             CarrilActual = Mathf.Clamp(carrilInicial, CarrilIzquierdo, CarrilDerecho);
 
             if (modeloVisualVagoneta != null)
@@ -104,7 +103,7 @@ namespace MineEscape
             }
 
             InicializarListaLocomocionSiVacia();
-            ColocarInstantaneoEnCarril(CarrilActual);
+            _offsetLateralActual = ObtenerOffsetLateralDeCarril(CarrilActual);
         }
 
         private void OnEnable()
@@ -125,6 +124,11 @@ namespace MineEscape
                 GameManager.Instance.OnPlayerDefeated -= AlPerderMinijuego;
                 GameManager.Instance.OnPlayerDefeated += AlPerderMinijuego;
                 SincronizarLocomocionConEstado(GameManager.Instance.CurrentGameState, forzar: true);
+            }
+            else if (desactivarLocomocionEnJuego)
+            {
+                // En Gameplay se entra directo desde MenuPrincipal ya subido en la vagoneta.
+                SetLocomocionXRActiva(false);
             }
         }
 
@@ -179,8 +183,8 @@ namespace MineEscape
             CarrilActual = nuevoCarril;
             _ultimoCambioTime = Time.time;
 
-            _xInicioTransicion = transform.localPosition.x;
-            _xObjetivoTransicion = ObtenerXDeCarril(CarrilActual);
+            _offsetInicioTransicion = _offsetLateralActual;
+            _offsetObjetivoTransicion = ObtenerOffsetLateralDeCarril(CarrilActual);
             _tiempoTransicion = 0f;
             _direccionVisual = paso;
             _enTransicion = true;
@@ -200,7 +204,7 @@ namespace MineEscape
             _enTransicion = false;
             _ultimoCambioTime = -999f;
             CarrilActual = CarrilCentral;
-            ColocarInstantaneoEnCarril(CarrilActual);
+            AplicarOffsetLateral(ObtenerOffsetLateralDeCarril(CarrilActual));
 
             if (modeloVisualVagoneta != null)
             {
@@ -229,9 +233,8 @@ namespace MineEscape
             float tLineal = Mathf.Clamp01(_tiempoTransicion / duracionCambio);
             float tCurva = curvaTransicion != null ? curvaTransicion.Evaluate(tLineal) : Mathf.SmoothStep(0f, 1f, tLineal);
 
-            Vector3 pos = transform.localPosition;
-            pos.x = Mathf.LerpUnclamped(_xInicioTransicion, _xObjetivoTransicion, tCurva);
-            transform.localPosition = pos;
+            float nuevoOffset = Mathf.LerpUnclamped(_offsetInicioTransicion, _offsetObjetivoTransicion, tCurva);
+            AplicarOffsetLateral(nuevoOffset);
 
             if (modeloVisualVagoneta != null && anguloInclinacionVisual > 0f)
             {
@@ -244,8 +247,7 @@ namespace MineEscape
             if (tLineal >= 1f)
             {
                 _enTransicion = false;
-                pos.x = _xObjetivoTransicion;
-                transform.localPosition = pos;
+                AplicarOffsetLateral(_offsetObjetivoTransicion);
 
                 if (modeloVisualVagoneta != null)
                 {
@@ -271,26 +273,28 @@ namespace MineEscape
             }
         }
 
-        private void ColocarInstantaneoEnCarril(int carril)
+        private void AplicarOffsetLateral(float nuevoOffset)
         {
-            Vector3 pos = transform.localPosition;
-            pos.x = ObtenerXDeCarril(carril);
-            transform.localPosition = pos;
+            float deltaLateral = nuevoOffset - _offsetLateralActual;
+            if (Mathf.Abs(deltaLateral) > 0.00001f)
+            {
+                // Desplaza perpendicularmente a la dirección de la vagoneta para no interferir con el avance frontal.
+                transform.position += transform.right * deltaLateral;
+            }
+            _offsetLateralActual = nuevoOffset;
         }
 
-        private float ObtenerXDeCarril(int carril)
+        private float ObtenerOffsetLateralDeCarril(int carril)
         {
-            if (puntosCarriles != null && puntosCarriles.Length == 3 && puntosCarriles[carril] != null)
+            if (puntosCarriles != null && puntosCarriles.Length == 3 &&
+                puntosCarriles[carril] != null && puntosCarriles[CarrilCentral] != null)
             {
-                if (transform.parent != null)
-                {
-                    return transform.parent.InverseTransformPoint(puntosCarriles[carril].position).x;
-                }
-                return puntosCarriles[carril].position.x;
+                Vector3 dif = puntosCarriles[carril].position - puntosCarriles[CarrilCentral].position;
+                return Vector3.Dot(dif, transform.right);
             }
 
             // Carril 0 -> -distancia, Carril 1 -> 0, Carril 2 -> +distancia
-            return _xCentroBase + (carril - CarrilCentral) * distanciaEntreCarriles;
+            return (carril - CarrilCentral) * distanciaEntreCarriles;
         }
 
         /// <summary>

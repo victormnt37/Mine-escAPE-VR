@@ -549,6 +549,118 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1847223405}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &110842804
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 677058576}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 53536ff96b94d664ea959f39df1034e1, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 53536ff96b94d664ea959f39df1034e1, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 53536ff96b94d664ea959f39df1034e1, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 53536ff96b94d664ea959f39df1034e1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 53536ff96b94d664ea959f39df1034e1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 53536ff96b94d664ea959f39df1034e1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 53536ff96b94d664ea959f39df1034e1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 53536ff96b94d664ea959f39df1034e1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 53536ff96b94d664ea959f39df1034e1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 53536ff96b94d664ea959f39df1034e1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 53536ff96b94d664ea959f39df1034e1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 53536ff96b94d664ea959f39df1034e1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 53536ff96b94d664ea959f39df1034e1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 53536ff96b94d664ea959f39df1034e1, type: 3}
+      propertyPath: m_Name
+      value: Isidro_Vagoneta
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 53536ff96b94d664ea959f39df1034e1, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 7976f41b0bfc14a42b6498b7f4679317, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 53536ff96b94d664ea959f39df1034e1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 110842808}
+  m_SourcePrefab: {fileID: 100100000, guid: 53536ff96b94d664ea959f39df1034e1, type: 3}
+--- !u!4 &110842805 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 53536ff96b94d664ea959f39df1034e1, type: 3}
+  m_PrefabInstance: {fileID: 110842804}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &110842806 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 53536ff96b94d664ea959f39df1034e1, type: 3}
+  m_PrefabInstance: {fileID: 110842804}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &110842807 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 53536ff96b94d664ea959f39df1034e1, type: 3}
+  m_PrefabInstance: {fileID: 110842804}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &110842808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 110842806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a02211607763b024eac54790e2e682a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MineEscape.IsidroEnVagonetaVR
+  animator: {fileID: 110842807}
+  braceo: {fileID: 677058577}
+  carriles: {fileID: 677058575}
+  umbralVelocidadBraceo: 0.4
+  velocidadAnimMin: 0.75
+  velocidadAnimMax: 2
+  animarCambioCarril: 0
+  ocultarCabezaEnPrimeraPersona: 1
+  huesoCabeza: {fileID: 0}
 --- !u!1001 &165316637
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -612,6 +724,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: d6514f103a41b7d4f95437a30e99cd9c, type: 3}
       propertyPath: m_Name
       value: Vagoneta
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d6514f103a41b7d4f95437a30e99cd9c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2347,6 +2463,7 @@ GameObject:
   - component: {fileID: 677058575}
   - component: {fileID: 677058574}
   - component: {fileID: 677058577}
+  - component: {fileID: 677058578}
   m_Layer: 0
   m_Name: VagonetaPlayer
   m_TagString: Untagged
@@ -2425,7 +2542,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MineEscape.VagonetaCarriles
   carrilInicial: 1
-  distanciaEntreCarriles: 2
+  distanciaEntreCarriles: 1.5358675
   puntosCarriles: []
   duracionCambio: 0.16
   cooldownCambio: 0.15
@@ -2453,7 +2570,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  modeloVisualVagoneta: {fileID: 165316640}
+  modeloVisualVagoneta: {fileID: 110842805}
   anguloInclinacionVisual: 6
   soloEnEstadoJuego: 1
   desactivarLocomocionEnJuego: 1
@@ -2474,8 +2591,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 677058573}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.38419324, z: -0, w: 0.9232527}
-  m_LocalPosition: {x: 4.92, y: 0, z: -1.27}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 2.6795583, y: 0.21822478, z: -3.5130532}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2483,6 +2600,7 @@ Transform:
   - {fileID: 165316640}
   - {fileID: 349257781}
   - {fileID: 2104544824}
+  - {fileID: 110842805}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &677058577
@@ -2544,6 +2662,25 @@ MonoBehaviour:
   alDarBrazada:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &677058578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 677058573}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22aba48d27c2dc445ad9b793228be7ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MineEscape.MovimientoVagonetaVR
+  braceo: {fileID: 677058577}
+  carriles: {fileID: 677058575}
+  modoAvance: 0
+  escalaVelocidad: 0.5
+  velocidadBaseConstante: 0
+  objetosEntorno: []
+  soloEnEstadoJuego: 1
 --- !u!1001 &678455648
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3580,11 +3717,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -0.05
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3592,15 +3729,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -7978,6 +8115,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Isidro
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 87076faa3c3b2894ba7d125a5613b756, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8367,6 +8508,10 @@ PrefabInstance:
     - target: {fileID: 5807360846084944866, guid: 782ff14cc956537408fa52a3670f11f2, type: 3}
       propertyPath: m_Name
       value: Picaxe
+      objectReference: {fileID: 0}
+    - target: {fileID: 5807360846084944866, guid: 782ff14cc956537408fa52a3670f11f2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6619221932964833624, guid: 782ff14cc956537408fa52a3670f11f2, type: 3}
       propertyPath: m_LocalPosition.x
